@@ -5,7 +5,7 @@ import { defineConfig } from 'vite'
 const root = import.meta.dirname
 const partial = (name) => readFileSync(resolve(root, 'src/partials', `${name}.html`), 'utf8')
 
-// The bywhatevermedium site: the studio page at / and each app under its own folder (Endless Energy at /endless-energy/, Radial Keys at /radial-keys/).
+// The bywhatevermedium site: the studio page at / (with the company privacy policy at /privacy.html) and each app under its own folder (Endless Energy at /endless-energy/, Radial Keys at /radial-keys/).
 // Every app page shares one header and footer: <!-- header --> and <!-- footer --> are swapped for them.
 const partials = {
   name: 'partials',
@@ -19,6 +19,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: resolve(root, 'index.html'),
+        privacy: resolve(root, 'privacy.html'),
         endlessEnergy: resolve(root, 'endless-energy/index.html'),
         endlessEnergyPrivacy: resolve(root, 'endless-energy/privacy.html'),
         endlessEnergySupport: resolve(root, 'endless-energy/support.html'),
